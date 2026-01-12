@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L'Impératrice de Chine — Franco-Chinese Fusion</title>
+  <meta name="description" content="L'Impératrice de Chine — a five-course, immersive Franco-Chinese fusion experience with global flavors." />
+  <style>
+    :root{
+      --bg:#0b0b10;
+      --panel:#12121a;
+      --panel2:#161621;
+      --text:#f3f3f7;
+      --muted:#b7b7c7;
+      --line:#2a2a3a;
+      --accent:#d6b15e; /* imperial gold */
+      --accent2:#b63b3b; /* lacquer red */
+      --chip:#1e1e2b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1000px 600px at 10% -10%, rgba(182,59,59,.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, rgba(214,177,94,.18), transparent 65%),
+        radial-gradient(900px 700px at 50% 110%, rgba(214,177,94,.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      font-family:var(--font);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 20px 60px;}
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,11,16,.92), rgba(11,11,16,.65));
+      border-bottom: 1px solid rgba(42,42,58,.6);
+    }
+    .nav{
+      max-width:var(--max); margin:0 auto;
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      padding:14px 20px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; min-width: 260px;
+    }
+    .crest{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(214,177,94,.95), rgba(182,59,59,.85));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), var(--shadow);
+      position:relative;
+    }
+    .crest:before{
+      content:"";
+      position:absolute; inset:9px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,.35);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+    }
+    .brand h1{
+      margin:0;
+      font-family:var(--serif);
+      font-weight:700;
+      letter-spacing:.3px;
+      font-size:16px;
+      line-height:1.1;
+    }
+    .brand small{display:block; color:var(--muted); font-size:12px; margin-top:3px}
+    .navlinks{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .navlinks a{
+      text-decoration:none;
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid rgba(42,42,58,.85);
+      background: rgba(18,18,26,.55);
+      color:var(--muted);
+      font-size:13px;
+      transition: .15s ease;
+    }
+    .navlinks a:hover{color:var(--text); border-color: rgba(214,177,94,.6)}
+    .hero{
+      padding:34px 0 18px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns: 1fr; }
+      .brand{min-width:auto}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(18,18,26,.85), rgba(18,18,26,.65));
+      border: 1px solid rgba(42,42,58,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .heroMain{padding:26px 22px;}
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(214,177,94,.35);
+      color: rgba(214,177,94,.95);
+      background: rgba(214,177,94,.08);
+      font-size:12px;
+      letter-spacing:.3px;
+    }
+    .heroMain h2{
+      margin:12px 0 8px;
+      font-family: var(--serif);
+      font-size:34px;
+      letter-spacing:.2px;
+      line-height:1.1;
+    }
+    .heroMain p{margin:10px 0; color:var(--muted); max-width: 68ch;}
+    .ctaRow{margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;}
+    .btn{
+      appearance:none; border:1px solid rgba(42,42,58,.95);
+      background: rgba(22,22,33,.8);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-size:13px;
+      transition: .15s ease;
+      text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{border-color: rgba(214,177,94,.65);}
+    .btn.primary{
+      border-color: rgba(214,177,94,.55);
+      background: linear-gradient(135deg, rgba(214,177,94,.22), rgba(182,59,59,.15));
+    }
+    .heroSide{padding:18px;}
+    .sideGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    .mini{
+      padding:14px 14px;
+      border-radius: var(--radius2);
+      background: rgba(22,22,33,.55);
+      border:1px solid rgba(42,42,58,.8);
+    }
+    .mini h3{margin:0 0 6px; font-size:14px; font-weight:650;}
+    .mini p{margin:0; font-size:13px; color:var(--muted);}
+    .tagRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+    .tag{
+      font-size:12px;
+      color:var(--muted);
+      background: rgba(30,30,43,.7);
+      border:1px solid rgba(42,42,58,.8);
+      padding:6px 10px;
+      border-radius:999px;
+    }
+
+    .controls{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .search{
+      flex: 1 1 320px;
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(42,42,58,.9);
+      background: rgba(18,18,26,.55);
+    }
+    .search input{
+      width:100%;
+      background: transparent;
+      border:none;
+      outline:none;
+      color:var(--text);
+      font-size:14px;
+    }
+    .pillRow{
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .pill{
+      user-select:none;
+      font-size:12px;
+      color:var(--muted);
+      background: rgba(30,30,43,.7);
+      border:1px solid rgba(42,42,58,.8);
+      padding:7px 10px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    .pill.active{color:var(--text); border-color: rgba(214,177,94,.55); background: rgba(214,177,94,.08);}
+    .section{
+      margin-top:20px;
+      padding:18px 18px;
+    }
+    .sectionHeader{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      padding:18px 18px 12px;
+      border-bottom:1px solid rgba(42,42,58,.75);
+    }
+    .sectionHeader h3{
+      margin:0;
+      font-family:var(--serif);
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    .sectionHeader p{margin:4px 0 0; color:var(--muted); font-size:13px;}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      padding:14px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns: repeat(2, 1fr);}
+    }
+    @media (max-width: 560px){
+      .grid{grid-template-columns: 1fr;}
+    }
+    .item{
+      padding:14px 14px;
+      border-radius: var(--radius2);
+      background: rgba(22,22,33,.55);
+      border:1px solid rgba(42,42,58,.8);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      min-height: 94px;
+    }
+    .itemTop{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+    .name{font-weight:650; font-size:14px;}
+    .desc{margin:0; color:var(--muted); font-size:12px;}
+    .price{white-space:nowrap; font-weight:700; color: rgba(214,177,94,.95); font-size:13px;}
+    .badge{
+      font-size:11px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(182,59,59,.45);
+      color: rgba(255,255,255,.9);
+      background: rgba(182,59,59,.12);
+      display:inline-flex; width:max-content;
+    }
+    footer{
+      margin-top:26px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+    }
+    .note{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius: 14px;
+      background: rgba(182,59,59,.10);
+      border:1px solid rgba(182,59,59,.35);
+      color: rgba(240,240,248,.9);
+      font-size:12.5px;
+    }
+    .twoCol{
+      display:grid; grid-template-columns: 1fr 1fr; gap:12px;
+      padding:14px;
+    }
+    @media (max-width: 920px){ .twoCol{grid-template-columns:1fr;} }
+    .subsectionTitle{
+      margin:0 0 8px;
+      font-size:13px;
+      letter-spacing:.2px;
+      color:rgba(214,177,94,.95);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="crest" aria-hidden="true"></div>
+        <div>
+          <h1>L'Impératrice de Chine</h1>
+          <small>Franco-Chinese Fusion • Five-Course Experience</small>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#story">Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#drinks">Drinks</a>
+        <a href="#desserts">Desserts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="story">
+      <div class="card heroMain">
+        <span class="kicker">Immersive five-course feast • Buffet-style choice</span>
+        <h2>L’impératrice de Chine</h2>
+        <p><strong>Notre histoire, tout juste commencée.</strong> Saviez-vous qu’une impératrice chinoise peut cuisiner ?</p>
+        <p>
+          L’Impératrice vient tout juste d’ouvrir les portes d’un restaurant fusion franco-chinois.
+          Nous vous servons un festin en cinq services. Comme un buffet plus immersif, vous pourrez choisir
+          parmi de nombreuses options. Chaque service suit un thème particulier.
+        </p>
+        <p>
+          Nous proposons des plats italiens, français, chinois et japonais. Nous souhaitons vous offrir un aperçu
+          des saveurs du monde entier — tant que vous êtes prêt à essayer.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#menu">View Menu</a>
+          <a class="btn" href="#drinks">Drinks & Wine</a>
+          <a class="btn" href="#desserts">Desserts</a>
+        </div>
+
+        <div class="controls">
+          <div class="search" role="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search the menu (e.g., steak, tea, soup, mango)..." />
+          </div>
+          <div class="pillRow" aria-label="Filters">
+            <div class="pill active" data-filter="all">All</div>
+            <div class="pill" data-filter="course">Courses</div>
+            <div class="pill" data-filter="tea">Tea</div>
+            <div class="pill" data-filter="mains">Mains</div>
+            <div class="pill" data-filter="desserts">Desserts</div>
+            <div class="pill" data-filter="drinks">Drinks</div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Notice:</strong> “MP” indicates <em>Market Price</em>. “Cantonese Therapeutic tea” includes a <strong>CBD warning</strong>.
+        </div>
+      </div>
+
+      <aside class="card heroSide">
+        <div class="sideGrid">
+          <div class="mini">
+            <h3>Service Style</h3>
+            <p>Five themed courses with choice-based selections for a more immersive buffet experience.</p>
+            <div class="tagRow">
+              <span class="tag">Franco-Chinese</span>
+              <span class="tag">Italian</span>
+              <span class="tag">Japanese</span>
+              <span class="tag">Chinese</span>
+            </div>
+          </div>
+
+          <div class="mini">
+            <h3>Tea Program</h3>
+            <p>Complimentary teas available with appetizers. Daily “Empress’ Special” rotates.</p>
+            <div class="tagRow">
+              <span class="tag">Complimentary</span>
+              <span class="tag">Longjing</span>
+              <span class="tag">Da Hong Pao*</span>
+            </div>
+          </div>
+
+          <div class="mini">
+            <h3>Signature Spirits</h3>
+            <p>Featuring premium Chinese baijiu selections and curated wine list (corkage included).</p>
+            <div class="tagRow">
+              <span class="tag">Kweichou Moutai</span>
+              <span class="tag">Wuliangye</span>
+              <span class="tag">Wine</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MENU -->
+    <section class="card section" id="menu" aria-labelledby="menuTitle">
+      <div class="sectionHeader">
+        <div>
+          <h3 id="menuTitle">Our Menu</h3>
+          <p>Select across courses. Prices shown in dollars.</p>
+        </div>
+        <div class="badge">Five-Course Experience</div>
+      </div>
+
+      <!-- Course 1 -->
+      <div class="twoCol" data-group="course">
+        <div>
+          <div class="subsectionTitle">Course 1 — Choose a Salad</div>
+          <div class="grid" id="course1"></div>
+        </div>
+        <div>
+          <div class="subsectionTitle">Palate Cleanser — Sorbet Options</div>
+          <div class="grid" id="palate"></div>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="twoCol" data-group="course">
+        <div>
+          <div class="subsectionTitle">Course 3 — Tea Options (Complimentary unless noted)</div>
+          <div class="grid" id="tea"></div>
+        </div>
+        <div>
+          <div class="subsectionTitle">Appetizers</div>
+          <div class="grid" id="apps"></div>
+        </div>
+      </div>
+
+      <!-- Mains -->
+      <div style="padding:0 14px 14px" data-group="mains">
+        <div class="subsectionTitle">Mains</div>
+        <div class="grid" id="mains"></div>
+      </div>
+    </section>
+
+    <!-- DESSERTS -->
+    <section class="card section" id="desserts" aria-labelledby="dessertTitle">
+      <div class="sectionHeader">
+        <div>
+          <h3 id="dessertTitle">Desserts & Ice Cream Bar</h3>
+          <p>Classic French desserts alongside Chinese favorites.</p>
+        </div>
+        <div class="badge">Sweet Finish</div>
+      </div>
+
+      <div class="twoCol" data-group="desserts">
+        <div>
+          <div class="subsectionTitle">Desserts</div>
+          <div class="grid" id="dessertGrid"></div>
+        </div>
+        <div>
+          <div class="subsectionTitle">Ice Cream Bar</div>
+          <div class="grid" id="icecream"></div>
+          <div class="mini" style="margin:14px; margin-top:10px;">
+            <h3 style="margin:0 0 8px;">Flavours</h3>
+            <p style="margin:0; color:var(--muted); font-size:13px;">
+              Vanilla • Chocolate • Strawberry • Coconut • Mint • Orange • Raspberry • Custard • Tea • Coffee
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRINKS -->
+    <section class="card section" id="drinks" aria-labelledby="drinksTitle">
+      <div class="sectionHeader">
+        <div>
+          <h3 id="drinksTitle">Drinks</h3>
+          <p>Draft, wine (corkage included), and non-alcoholic options.</p>
+        </div>
+        <div class="badge">Bar Program</div>
+      </div>
+
+      <div class="twoCol" data-group="drinks">
+        <div>
+          <div class="subsectionTitle">Alcohol — On Draft</div>
+          <div class="grid" id="draft"></div>
+
+          <div class="subsectionTitle" style="margin-top:14px;">Wine</div>
+          <div class="grid" id="wine"></div>
+        </div>
+
+        <div>
+          <div class="subsectionTitle">Red Wine</div>
+          <div class="grid" id="redWine"></div>
+
+          <div class="subsectionTitle" style="margin-top:14px;">Non-Alcoholic Soda</div>
+          <div class="grid" id="soda"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> L'Impératrice de Chine. All menu items subject to availability.</div>
+    </footer>
+  </main>
+
+  <script>
+    const money = (v) => v === null ? "" : (typeof v === "string" ? v : `$${v}`);
+    const items = {
+      salads: [
+        { name:"César froide aux anchois", price:15, tags:["course","course1"] },
+        { name:"Vinaigrette", price:15, tags:["course","course1"] },
+        { name:"Salade composée fusion française", price:21, tags:["course","course1"] },
+        { name:"Sesame Miso Salad", price:19, tags:["course","course1"] },
+        { name:"Sweet Carrot salad", price:17, tags:["course","course1"] },
+      ],
+      palate: [
+        { name:"Mango sorbet", price:9, tags:["course","course1"] },
+        { name:"Strawberry Banana sorbet", price:10, tags:["course","course1"] },
+        { name:"Passion fruit sorbet", price:11, tags:["course","course1"] },
+        { name:"Raspberry sorbet", price:9, tags:["course","course1"] },
+        { name:"Green Tea sorbet", price:12, tags:["course","course1","tea"] },
+      ],
+      tea: [
+        { name:"Lavender and Honey", price:"Complimentary", tags:["tea","course"] },
+        { name:"Raspberry fusion", price:"Complimentary", tags:["tea","course"] },
+        { name:"Saffron Tea", price:"Complimentary", tags:["tea","course"] },
+        { name:"Green", price:"Complimentary", tags:["tea","course"] },
+        { name:"Iced (sweet or unsweetened)", price:"Complimentary", tags:["tea","course"] },
+        { name:"Longjing tea", price:"Complimentary", tags:["tea","course"] },
+        { name:"Cantonese", price:"Complimentary", tags:["tea","course"] },
+        { name:"Cantonese Therapeutic tea", price:"Complimentary", desc:"CBD WARNING", tags:["tea","course"] },
+        { name:"Da Hong Pao", price:"Paid", desc:"Will need to be paid for", tags:["tea","course"] },
+        { name:"Chamomile", price:"Complimentary", tags:["tea","course"] },
+        { name:"Empress’ Special", price:"Varies", desc:"Special tea every day", tags:["tea","course"] },
+      ],
+      apps: [
+        { name:"Mantou", price:9, tags:["course"] },
+        { name:"Chinese Jelly roll", price:29, tags:["course"] },
+        { name:"Sticky rice stuffed Lotus", price:30, tags:["course"] },
+        { name:"Oyster omelets", price:24, tags:["course"] },
+        { name:"Buhdda Jumps over the wall", price:22, tags:["course"] },
+        { name:"Abalone — braised", price:"MP", tags:["course"] },
+        { name:"Escargot", price:"MP", tags:["course"] },
+        { name:"Buttered Baguette", price:9, tags:["course"] },
+      ],
+      mains: [
+        { name:"Steak Frites avec un peppercorn", price:52, desc:"12oz New York Strip", tags:["mains"] },
+        { name:"Steamed fish (Tilapia)", price:36, desc:"Served with sticky rice and seasonal vegetables", tags:["mains"] },
+        { name:"Octopus stirfry", price:42, desc:"With rice and seasonal vegetables", tags:["mains"] },
+        { name:"Chicken stir fry", price:22, desc:"Hoisin Teriyaki sauce & seasonal vegetables", tags:["mains"] },
+        { name:"Beef stir fry", price:31, desc:"Seasonal vegetables", tags:["mains"] },
+        { name:"French Onion soup", price:16, tags:["mains"] },
+        { name:"Bone marrow beef stock stew", price:25, tags:["mains"] },
+        { name:"Hot and sour soup", price:18, tags:["mains"] },
+        { name:"Sheppard’s purse soup", price:22, tags:["mains"] },
+        { name:"Seasonal blend of flavours", price:"Special", desc:"Chef’s seasonal special", tags:["mains"] },
+        { name:"Sheep innard soup", price:27, tags:["mains"] },
+        { name:"Sour Papaya & minced beef stir fry", price:29, tags:["mains"] },
+        { name:"Luosifen", price:30, tags:["mains"] },
+      ],
+      desserts: [
+        { name:"N.Y Cheesecake", price:25, tags:["desserts"] },
+        { name:"Crème Brûlée", price:22, tags:["desserts"] },
+        { name:"Zongzi", price:21, tags:["desserts"] },
+        { name:"Fried pounded glutinous rice cake", price:29, desc:"Brown sugar syrup", tags:["desserts"] },
+        { name:"Turtle Jelly", price:45, tags:["desserts"] },
+        { name:"Bananas Foster", price:27, tags:["desserts"] },
+        { name:"NAS", price:22, tags:["desserts"] },
+        { name:"Egg tarts", price:"Varies", tags:["desserts"] },
+      ],
+      icecream: [
+        { name:"1 scoop (1 flavour)", price:10, tags:["desserts"] },
+        { name:"2 scoops (1 flavour)", price:15, tags:["desserts"] },
+        { name:"3 scoops (2 flavours)", price:18, tags:["desserts"] },
+        { name:"4 scoops (2 flavours)", price:22, tags:["desserts"] },
+        { name:"5 scoops (3 flavours)", price:25, tags:["desserts"] },
+      ],
+      draft: [
+        { name:"Kweichou Moutai", price:"$1000+", tags:["drinks"] },
+        { name:"Wuliangye", price:"Varies", tags:["drinks"] },
+        { name:"Tsingtao Beer", price:"Varies", tags:["drinks"] },
+        { name:"Heineken", price:"Varies", tags:["drinks"] },
+        { name:"Modelo", price:"Varies", tags:["drinks"] },
+        { name:"Belgian Moon", price:"Varies", tags:["drinks"] },
+        { name:"Dark IPA", price:"7.5%", desc:"ABV", tags:["drinks"] },
+        { name:"Hazy IPA", price:"7%", desc:"ABV", tags:["drinks"] },
+      ],
+      wine: [
+        { name:"Xiao Ling 2021", price:900, desc:"Corkage included", tags:["drinks"] },
+        { name:"Domaine Luxin Chardonnay", price:650, desc:"Corkage included", tags:["drinks"] },
+        { name:"Longting Port", price:350, desc:"Corkage included", tags:["drinks"] },
+      ],
+      redWine: [
+        { name:"Kunnaan valley winery", price:152, tags:["drinks"] },
+        { name:"Puchan Vinyard", price:92, tags:["drinks"] },
+        { name:"Cofco", price:122, tags:["drinks"] },
+      ],
+      soda: [
+        { name:"Coke", price:null, tags:["drinks"] },
+        { name:"Coke 0", price:null, tags:["drinks"] },
+        { name:"Diet Coke", price:null, tags:["drinks"] },
+        { name:"Sprite", price:null, tags:["drinks"] },
+        { name:"Dr Pepper", price:null, tags:["drinks"] },
+        { name:"7up", price:null, tags:["drinks"] },
+        { name:"Pepsi", price:null, tags:["drinks"] },
+        { name:"Pepsi 0", price:null, tags:["drinks"] },
+        { name:"Diet Pepsi", price:null, tags:["drinks"] },
+      ]
+    };
+
+    function render(list, mountId){
+      const mount = document.getElementById(mountId);
+      mount.innerHTML = "";
+      list.forEach((it) => mount.appendChild(card(it)));
+    }
+
+    function card(it){
+      const el = document.createElement("div");
+      el.className = "item";
+      el.dataset.name = (it.name || "").toLowerCase();
+      el.dataset.tags = (it.tags || []).join(" ");
+      el.dataset.desc = (it.desc || "").toLowerCase();
+
+      const top = document.createElement("div");
+      top.className = "itemTop";
+
+      const left = document.createElement("div");
+      const nm = document.createElement("div");
+      nm.className = "name";
+      nm.textContent = it.name;
+
+      const ds = document.createElement("p");
+      ds.className = "desc";
+      ds.textContent = it.desc || "";
+
+      left.appendChild(nm);
+      if(it.desc) left.appendChild(ds);
+
+      const pr = document.createElement("div");
+      pr.className = "price";
+      pr.textContent = it.price === null ? "" : (typeof it.price === "number" ? `$${it.price}` : `${it.price}`);
+
+      top.appendChild(left);
+      top.appendChild(pr);
+      el.appendChild(top);
+
+      return el;
+    }
+
+    function hydrate(){
+      render(items.salads, "course1");
+      render(items.palate, "palate");
+      render(items.tea, "tea");
+      render(items.apps, "apps");
+      render(items.mains, "mains");
+      render(items.desserts, "dessertGrid");
+      render(items.icecream, "icecream");
+      render(items.draft, "draft");
+      render(items.wine, "wine");
+      render(items.redWine, "redWine");
+      render(items.soda, "soda");
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    }
+
+    // Filtering + Search
+    const pills = () => Array.from(document.querySelectorAll(".pill"));
+    let activeFilter = "all";
+
+    function applyFilters(){
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const allItems = Array.from(document.querySelectorAll(".item"));
+      allItems.forEach(el => {
+        const tags = el.dataset.tags || "";
+        const hay = `${el.dataset.name} ${el.dataset.desc} ${tags}`.toLowerCase();
+        const matchesSearch = !q || hay.includes(q);
+        const matchesFilter =
+          activeFilter === "all" ||
+          (activeFilter === "course" && tags.includes("course")) ||
+          (activeFilter === "tea" && tags.includes("tea")) ||
+          (activeFilter === "mains" && tags.includes("mains")) ||
+          (activeFilter === "desserts" && tags.includes("desserts")) ||
+          (activeFilter === "drinks" && tags.includes("drinks"));
+
+        el.style.display = (matchesSearch && matchesFilter) ? "" : "none";
+      });
+    }
+
+    function setActive(filter){
+      activeFilter = filter;
+      pills().forEach(p => p.classList.toggle("active", p.dataset.filter === filter));
+      applyFilters();
+    }
+
+    document.addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if(!p) return;
+      setActive(p.dataset.filter);
+    });
+
+    document.addEventListener("input", (e) => {
+      if(e.target && e.target.id === "searchInput") applyFilters();
+    });
+
+    hydrate();
+  </script>
+</body>
+</html>
